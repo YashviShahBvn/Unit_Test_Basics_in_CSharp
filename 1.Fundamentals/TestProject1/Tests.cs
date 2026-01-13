@@ -3,19 +3,6 @@ using System.Collections.Generic;
 using System.Text;
 using CalculatorLibrary;
 
-
-// Naming Convention
-// Project
-// Test Project name should be the same as the Project being tested with "Tests" suffix along with type of test done.
-// Format: <<ProjectBeingTestedName>>.Tests.[Unit/Integration/etc]
-//
-// Class
-// Test class name should be the same as the class being tested with "Tests" suffix.
-// Format: <<ClassBeingTestedName>>Tests
-
-// Method
-// Test method name should be in the format describing the method being tested, the expected behavior, and the condition under which it is being tested.
-// Format: <<MethodBeingTestedName>>_<<ShouldBehave>>_<<WhenCondition>>
 namespace CalculatorLibrary.Tests.Unit
 {
     public class CalculatorTests
@@ -39,7 +26,3 @@ namespace CalculatorLibrary.Tests.Unit
         }
     }
 }
-
-
-// IMP Concept
-// xUnit will create a new instance of the test class for each test method, ensuring that tests are isolated and do not share state.
