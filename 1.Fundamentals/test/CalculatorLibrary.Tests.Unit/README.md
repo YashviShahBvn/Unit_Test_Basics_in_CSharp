@@ -39,6 +39,16 @@ Notes:
 - Because xUnit creates a new test class instance per test, the constructor and both async lifecycle methods run for each test method execution.
 - Use `ITestOutputHelper` to capture test output; do not use `Console.WriteLine` for test logging in xUnit if you want the output to be associated with the test run.
 
+## Parameterized tests (`[Theory]` and `[InlineData]`)
+- Use `[Theory]` for data-driven tests where the same assertion should run with different input values.
+- Supply test data with attributes such as `[InlineData(...)]`. Each `InlineData` attribute represents one test case and its values map to the test method parameters.
+- Example from `CalculatorTestsParameterised`:
+  - The test method signature: `public void Add_ShouldAddTwoNumbers_WhenNumbersAreIntegrers(int a, int b, int expected)`
+  - Each `[InlineData(a, b, expected)]` runs the test once with those arguments (e.g. `[InlineData(5, 4, 9)]`).
+- Benefits: reduces duplication, makes it easy to add more cases, and clearly communicates expected inputs and outputs.
+- Each `[InlineData]` attribute is discovered as a separate test case by test runners (e.g. Test Explorer) — you will see one test per `InlineData` entry.
+- Other data sources: use `[MemberData]` or `[ClassData]` when you need to provide complex or computed test data.
+
 ## Example commands
 - Run tests: `dotnet test` from the project folder containing `CalculatorLibrary.Tests.Unit.csproj`.
 
