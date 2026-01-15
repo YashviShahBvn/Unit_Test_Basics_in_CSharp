@@ -1,6 +1,6 @@
 # CalculatorLibrary.Tests.Unit
 
-This test project contains unit tests for the `CalculatorLibrary` using xUnit. It documents naming conventions and testing practices used across the project.
+This test project contains unit tests for the `CalculatorLibrary` using xUnit. It documents naming conventions, testing practices, and the lifecycle for asynchronous test fixtures used in the project.
 
 ## Purpose
 - Provide isolated unit tests for `CalculatorLibrary` types (example: `Calculator`).
@@ -17,6 +17,27 @@ This test project contains unit tests for the `CalculatorLibrary` using xUnit. I
 
 ## xUnit behavior
 - xUnit creates a new instance of the test class for every test method. Tests should therefore avoid relying on shared mutable state between tests.
+
+## Asynchronous tests and lifecycle (`IAsyncLifetime`)
+- Use `IAsyncLifetime` on a test class when you need async setup/teardown for each test instance. Implement the two methods:
+  - `Task InitializeAsync()` — runs after the test class constructor and before the test method.
+  - `Task DisposeAsync()` — runs after the test method completes.
+- Sequence of calls for each test when `IAsyncLifetime` is implemented on the test class:
+  1. Constructor (`.ctor`) is executed.
+  2. `InitializeAsync()` is awaited.
+  3. Test method (e.g. a `[Fact]`) is executed.
+  4. `DisposeAsync()` is awaited.
+
+Example using `CalculatorTestsUsingAsync` in this project (messages written via `ITestOutputHelper`):
+
+- Constructor writes: `Hello from ctor`
+- `InitializeAsync()` writes: `Hello from InitializeAsync`
+- Test method writes: `Add_ShouldAddTwoNumbers_WhenNumbersAreIntegrers executed successfully.`
+- `DisposeAsync()` writes: `Hello from DisposeAsync`
+
+Notes:
+- Because xUnit creates a new test class instance per test, the constructor and both async lifecycle methods run for each test method execution.
+- Use `ITestOutputHelper` to capture test output; do not use `Console.WriteLine` for test logging in xUnit if you want the output to be associated with the test run.
 
 ## Example commands
 - Run tests: `dotnet test` from the project folder containing `CalculatorLibrary.Tests.Unit.csproj`.
