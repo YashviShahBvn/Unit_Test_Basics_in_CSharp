@@ -10,9 +10,9 @@ namespace CalculatorLibrary.Tests.Unit
     {
         private readonly Calculator _sut = new ();         
 
-        [Theory]
+        [Theory] // To skip entire Theory use [Theory(Skip="reason")] example [Theory(Skip="Skipping for demo")]
         [InlineData(5, 4, 9)]
-        [InlineData(-10, -15, -25)]
+        [InlineData(-10, -15, -25, Skip = "Skipping for demo")]
         [InlineData(-5, 5, 0)]
         public void Add_ShouldAddTwoNumbers_WhenNumbersAreIntegrers(int a, int b, int expected)
         {            
@@ -23,7 +23,7 @@ namespace CalculatorLibrary.Tests.Unit
             Assert.Equal(expected, result);            
         }
 
-        [Fact]
+        [Fact(Skip="Skipping for test")]
         public void Subtract_ShouldSubtractTwoNumbers_WhenNumbersAreIntegrers()
         {
             // Act
